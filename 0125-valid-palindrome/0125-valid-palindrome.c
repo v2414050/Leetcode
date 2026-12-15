@@ -1,31 +1,26 @@
 bool isPalindrome(char* s) {
 
-    char k[strlen(s) + 1];
-    int j=0;
+    int left = 0;
+    int right = strlen(s) - 1;
 
-    for(int i = 0; i<strlen(s); i++)
-    {    
-        if ('A' <= s[i] && s[i] <= 'Z')
-            {
-                s[i] += 32;
-                k[j++]= s[i];
-            }
-        else if ('a' <= s[i] && s[i] <= 'z')
-        {
-            k[j++]=s[i];
+    while (left < right) {
+
+        if (!isalnum(s[left])) {
+            left++;
+            continue;
         }
-        else if(s[i]>='0'&& s[i]<='9'){
-            k[j++]=s[i];
-            }
-    }
-    k[j--]='\0';
-    int i =0;
 
+        if (!isalnum(s[right])) {
+            right--;
+            continue;
+        }
 
-    while (i<j)
-    {
-        if (k[i++]!=k[j--])
+        if (tolower(s[left]) != tolower(s[right])) {
             return false;
+        }
+
+        left++;
+        right--;
     }
 
     return true;
